@@ -258,3 +258,47 @@ input[type="file"] {
         font-size: 15px;
     }
 }
+
+/* ===== STYLED DROPDOWN LIST (Chrome and Edge) ===== */
+
+select,
+::picker(select) {
+    appearance: base-select;
+}
+
+select::picker-icon {
+    display: none;
+}
+
+::picker(select) {
+    margin-top: 6px;
+    padding: 6px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(234, 88, 12, 0.15);
+}
+
+option {
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+option:hover {
+    background: var(--tint-strong);
+    color: var(--primary-dark);
+}
+
+option:checked {
+    background: var(--primary);
+    color: var(--white);
+}
+
+option::checkmark {
+    display: none;
+}
+
+option:disabled {
+    color: #999;
+}
