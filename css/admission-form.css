@@ -1,0 +1,260 @@
+/* ===== ADMISSION FORM PAGE ===== */
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+/* ----- Header ----- */
+
+.form-header {
+    background: var(--gradient);
+    color: var(--white);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.form-header h1 {
+    font-size: clamp(27px, 5vw, 36px);
+    margin-bottom: 10px;
+}
+
+.form-header p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+/* ----- Form layout ----- */
+
+form {
+    padding: 35px 40px;
+}
+
+h2 {
+    color: var(--primary-dark);
+    font-size: 22px;
+    margin: 15px 0 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* ----- Fields ----- */
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    background-color: #fffaf5;
+    border: 1.5px solid #e5d5c5;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--primary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    background-color: var(--white);
+    box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #999;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Custom dropdown arrow */
+select {
+    padding-right: 45px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23c2410c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+}
+
+/* Red border only after the user has typed something wrong */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: #dc2626;
+}
+
+/* ----- Gender ----- */
+
+.gender-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+}
+
+.gender-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.gender-options input {
+    accent-color: var(--primary);
+}
+
+/* ----- Photo ----- */
+
+input[type="file"] {
+    width: 100%;
+    padding: 13px;
+    border: 2px dashed #fdba74;
+    border-radius: 10px;
+    background-color: var(--tint);
+    cursor: pointer;
+}
+
+/* ----- Submit ----- */
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--gradient);
+    color: var(--white);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(234, 88, 12, 0.25);
+}
+
+/* ----- Success message ----- */
+
+.success-message {
+    display: none;
+    margin: 25px 40px;
+    padding: 25px;
+    background: #ecfdf5;
+    border: 1px solid #86efac;
+    border-radius: var(--radius);
+    color: #166534;
+    font-size: 17px;
+    text-align: center;
+}
+
+.container .page-navigation {
+    padding: 25px 40px;
+}
+
+/* ----- Responsive ----- */
+
+@media (max-width: 700px) {
+    form {
+        padding: 30px 25px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .gender-options {
+        gap: 20px;
+    }
+
+    .container .page-navigation {
+        padding: 20px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-header {
+        padding: 25px 15px;
+    }
+
+    form {
+        padding: 25px 18px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .gender-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .success-message {
+        margin: 20px 18px;
+        font-size: 15px;
+    }
+}

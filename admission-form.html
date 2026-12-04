@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vidya Margaa - Admission Form</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admission-form.css">
+</head>
+
+<body class="page-bg">
+
+    <main class="container">
+
+        <div class="form-header">
+            <h1>Vidya Margaa</h1>
+            <p>Admission Application Form</p>
+        </div>
+
+        <form id="admissionForm">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h2>Personal Information</h2>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="contact">Contact Number</label>
+                    <input type="tel" id="contact" pattern="[0-9]{10}"
+                        maxlength="10" placeholder="Enter 10 digit number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" placeholder="Enter your address" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+
+                <div class="gender-options">
+                    <label>
+                        <input type="radio" name="gender" value="Male" required>
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="Female">
+                        Female
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="Other">
+                        Other
+                    </label>
+                </div>
+            </div>
+
+
+            <!-- COURSE INFORMATION -->
+
+            <h2>Course Information</h2>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="course">Select Course</label>
+
+                    <select id="course" required>
+                        <option value="" disabled selected>Select your course</option>
+                        <option value="Accountancy">Accountancy</option>
+                        <option value="Business Studies">Business Studies</option>
+                        <option value="Economics">Economics</option>
+                        <option value="Basic Computers">Basic Computers</option>
+                        <option value="Tally Prime and GST">Tally Prime and GST</option>
+                        <option value="C-language">C-language</option>
+                        <option value="Python">Python</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="qualification">Qualification</label>
+
+                    <select id="qualification" required>
+                        <option value="" disabled selected>Select qualification</option>
+                        <option value="10th">10th</option>
+                        <option value="12th">12th</option>
+                        <option value="Degree">Degree</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT PHOTO -->
+
+            <div class="form-group">
+                <label for="photo">Student Photo</label>
+                <input type="file" id="photo" accept="image/*" required>
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit" class="submit-btn">
+                Submit Application
+            </button>
+
+        </form>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div id="successMessage" class="success-message">
+        </div>
+
+
+        <!-- PAGE NAVIGATION -->
+
+        <nav class="page-navigation">
+
+            <button type="button" onclick="history.back()" class="back-btn">
+                Back
+            </button>
+
+            <a href="index.html" class="home-btn">
+                Home
+            </a>
+
+            <a href="contact.html" class="next-btn">
+                Next
+            </a>
+
+        </nav>
+
+    </main>
+
+    <script src="js/admission-form.js"></script>
+
+</body>
+</html>

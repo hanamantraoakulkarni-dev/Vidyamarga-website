@@ -1,0 +1,318 @@
+/* ===== HOME PAGE (index.html) ===== */
+
+/* ----- Header ----- */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 50px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.logo img {
+    width: clamp(64px, 9vw, 120px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: clamp(22px, 3.2vw, 40px);
+    color: var(--primary-dark);
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* ----- Hero ----- */
+
+.hero {
+    position: relative;
+    min-height: 430px;
+    height: min(100vh, 760px);
+    overflow: hidden;
+}
+
+.hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Dark fade on the left so the white text is easy to read */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 70%);
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 7%;
+    transform: translateY(-50%);
+    width: min(84%, 760px);
+    z-index: 1;
+    color: var(--white);
+}
+
+.hero-text h2 {
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: 1.12;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-text p {
+    width: min(100%, 500px);
+    margin: 20px 0;
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.55;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ----- Buttons ----- */
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--primary);
+    color: var(--white);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--primary-dark);
+}
+
+/* ----- Sections ----- */
+
+.features,
+.courses,
+.about {
+    padding: clamp(38px, 6vw, 80px) clamp(16px, 5vw, 50px);
+    text-align: center;
+}
+
+.features,
+.courses {
+    background: #f8f8f8;
+}
+
+.features h2,
+.courses h2,
+.about h2 {
+    color: var(--primary-dark);
+    font-size: clamp(27px, 4vw, 40px);
+    line-height: 1.2;
+}
+
+.features h2 {
+    margin-bottom: 50px;
+}
+
+.courses > p {
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+.feature-container,
+.course-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+}
+
+.course-container {
+    margin-top: 30px;
+    gap: 25px;
+}
+
+.feature-box,
+.course-card {
+    width: min(100%, 300px);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    transition: 0.3s;
+}
+
+.feature-box {
+    background: var(--white);
+}
+
+.course-card {
+    background: var(--tint-strong);
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+}
+
+.feature-box h3,
+.course-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 20px auto 0;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* ----- Footer ----- */
+
+footer {
+    padding: 22px 16px;
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ----- Tablet ----- */
+
+@media (max-width: 900px) {
+    header {
+        justify-content: center;
+        padding: 14px 24px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 22px;
+    }
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 600px) {
+    header {
+        padding: 12px 14px;
+        gap: 12px;
+    }
+
+    .logo {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 62px;
+    }
+
+    .logo h1 {
+        letter-spacing: 1px;
+        font-size: clamp(20px, 6vw, 28px);
+    }
+
+    nav {
+        gap: 10px 18px;
+        font-size: 14px;
+    }
+
+    .hero {
+        height: 72vh;
+        min-height: 460px;
+    }
+
+    .hero-text {
+        width: 88%;
+        left: 6%;
+    }
+
+    .hero-text h2 {
+        font-size: clamp(31px, 9vw, 44px);
+    }
+
+    .hero-text p {
+        font-size: 16px;
+        margin: 14px 0 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        max-width: 290px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 13px 16px;
+    }
+
+    .feature-container,
+    .course-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-box,
+    .course-card {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .about p {
+        font-size: 16px;
+    }
+}

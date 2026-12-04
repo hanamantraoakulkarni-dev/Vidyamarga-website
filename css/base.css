@@ -1,0 +1,106 @@
+/* ===== BASE: shared by every page ===== */
+/* Change a colour here and the whole site updates. */
+
+:root {
+    --primary: #ea580c;
+    --primary-light: #f97316;
+    --primary-dark: #c2410c;
+    --tint: #fff7ed;
+    --tint-strong: #ffedd5;
+    --border: #fed7aa;
+    --text: #333;
+    --muted: #6b7280;
+    --white: #fff;
+
+    --radius: 12px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --gradient: linear-gradient(135deg, var(--primary-light), var(--primary));
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Soft background used on the inner pages */
+.page-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--tint), var(--tint-strong), var(--white));
+    padding: 40px 20px;
+}
+
+/* ===== BACK / HOME / NEXT BUTTONS (admission + courses) ===== */
+
+.page-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.page-navigation button,
+.page-navigation a {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.back-btn {
+    background: var(--white);
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.home-btn {
+    background: var(--tint);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.next-btn {
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+}
+
+.page-navigation button:hover,
+.page-navigation a:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .page-bg {
+        padding: 20px 14px;
+    }
+
+    .page-navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
