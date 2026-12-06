@@ -53,7 +53,7 @@ nav a:hover {
 
 .hero {
     position: relative;
-    min-height: 430px;
+    min-height: 500px;
     height: min(100vh, 760px);
     overflow: hidden;
 }
